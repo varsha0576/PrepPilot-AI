@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PrepPilot AI: your AI-powered interview preparation partner.">
+  <title>PrepPilot AI | Interview Preparation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-icon">P</span><span>PrepPilot <b>AI</b></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="quiz"><span>▤</span> Topic quizzes</button>
+        <button class="nav-link" data-page="interview"><span>◎</span> Mock interview</button>
+        <button class="nav-link" data-page="progress"><span>▥</span> Progress</button>
+        <button class="nav-link" data-page="profile"><span>♙</span> Profile & settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><div class="tip-star">✦</div><strong>Small steps add up.</strong><p>A little practice every day builds confidence.</p></div>
+        <button id="themeButton" class="theme-button">◐ <span>Switch appearance</span></button>
+        <div class="sidebar-foot">PREPPILOT AI <span>•</span> YOUR NEXT STEP STARTS HERE</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button mobile-menu" aria-label="Open menu">☰</button>
+        <div><div class="top-eyebrow">YOUR AI-POWERED INTERVIEW PREPARATION PARTNER</div><h1 id="pageHeading">Dashboard</h1></div>
+        <div class="top-actions"><span id="todayLabel" class="today-label"></span><div class="user-chip"><span class="avatar" id="avatarInitial">S</span><span id="headerName">Student</span></div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-copy"><span class="pill pill-light">✦ PREPARE WITH PURPOSE</span><h2>Turn preparation<br>into <em>confidence.</em></h2>
+            <p>Build your skills, practise real interview questions and see your progress, one session at a time.</p>
+            <button class="button button-white" data-page="quiz">Start practising <span>→</span></button>
+          </div>
+          <div class="banner-visual" aria-hidden="true"><div class="banner-ring ring-a"></div><div class="banner-ring ring-b"></div><div class="banner-orb">✦</div><div class="banner-note note-a">01 <b>Learn</b></div><div class="banner-note note-b">02 <b>Practise</b></div><div class="banner-note note-c">03 <b>Improve</b></div></div>
+        </div>
+        <div class="section-title"><div><div class="eyebrow">YOUR OVERVIEW</div><h2>Preparation snapshot</h2></div><span class="muted small">Your activity, at a glance</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">▤</span><span class="stat-trend">QUIZ</span></div><div class="stat-value" id="statQuizzes">0</div><div class="stat-name">Quizzes completed</div><div class="stat-foot">Keep testing your knowledge</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◎</span><span class="stat-trend">INTERVIEW</span></div><div class="stat-value" id="statInterviews">0</div><div class="stat-name">Mock interviews</div><div class="stat-foot">Build confidence with practice</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">★</span><span class="stat-trend">AVERAGE</span></div><div class="stat-value" id="statAverage">0%</div><div class="stat-name">Average quiz score</div><div class="stat-foot">Across completed quizzes</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">↗</span><span class="stat-trend">GOAL</span></div><div class="stat-value" id="statProgress">0%</div><div class="stat-name">Learning progress</div><div class="progress-track"><span id="progressFill"></span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">KEEP IT CONSISTENT</div><h3>Daily preparation goal</h3></div><span class="soft-icon">◷</span></div><div class="goal-row"><div class="goal-number" id="goalCount">0<span>/3</span></div><div><strong>Practice activities</strong><p class="muted small">Complete 3 activities today</p></div></div><div class="progress-track goal-track"><span id="goalFill"></span></div><p class="muted small" id="goalMessage">You’ve got this. Start with a quick quiz.</p></article>
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h3>Recommended topics</h3></div><span class="soft-icon">✦</span></div><div id="recommendedTopics" class="topic-list"></div></article>
+        </div>
+        <article class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h3>Recent activity</h3></div><button class="link-button" data-page="progress">View all →</button></div><div id="recentActivity" class="activity-list"><div class="empty-state">Your practice activity will appear here.</div></div></article>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="page-intro"><div class="eyebrow">TEST WHAT YOU KNOW</div><h2>Topic-based quizzes</h2><p>Choose a subject, set your difficulty and practise with questions generated for your learning level.</p></div>
+        <div class="panel quiz-setup"><div class="form-grid">
+          <div class="field"><label for="quizSubject">Technical subject</label><select id="quizSubject"></select></div>
+          <div class="field"><label for="quizDifficulty">Difficulty level</label><select id="quizDifficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+          <div class="field"><label for="quizAmount">Number of questions</label><select id="quizAmount"><option>5</option><option selected>10</option><option>15</option></select></div>
+        </div><button id="generateQuiz" class="button button-primary"><span>✦</span> Generate quiz</button><p class="helper-text" id="quizStatus">Gemini AI creates a fresh question set for your selected topic.</p></div>
+        <div id="quizContainer"></div>
+      </section>
+
+      <section class="page" id="page-interview">
+        <div class="page-intro"><div class="eyebrow">PRACTISE THE REAL THING</div><h2>AI mock interview</h2><p>Work through role-specific questions and receive feedback to strengthen your answers.</p></div>
+        <div class="panel interview-setup"><div class="form-grid">
+          <div class="field"><label for="interviewRole">Job role</label><select id="interviewRole"><option>Frontend Developer</option><option>Backend Developer</option><option>Java Developer</option><option>Python Developer</option><option>Full Stack Developer</option></select></div>
+          <div class="field"><label for="interviewLevel">Experience level</label><select id="interviewLevel"><option>Fresher</option><option>Intermediate</option><option>Experienced</option></select></div>
+        </div><button id="startInterview" class="button button-primary">Start mock interview <span>→</span></button><p class="helper-text" id="interviewStatus">Your interview will include five questions, one at a time.</p></div>
+        <div id="interviewContainer"></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><div class="eyebrow">MEASURE YOUR GROWTH</div><h2>Your progress</h2><p>Review quiz results, interview feedback and the subjects you have been practising.</p></div>
+        <div class="stats-grid compact-stats">
+          <article class="stat-card"><div class="stat-value" id="progressQuizTotal">0</div><div class="stat-name">Quizzes completed</div></article>
+          <article class="stat-card"><div class="stat-value" id="progressInterviewTotal">0</div><div class="stat-name">Interviews completed</div></article>
+          <article class="stat-card"><div class="stat-value" id="progressAverage">0%</div><div class="stat-name">Average quiz score</div></article>
+        </div>
+        <div class="progress-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">QUIZ HISTORY</div><h3>Recent performance</h3></div></div><div id="scoreChart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">FOCUS AREAS</div><h3>Subject-wise practice</h3></div></div><div id="subjectBreakdown" class="breakdown-list"></div></article></div>
+        <article class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">ALL SESSIONS</div><h3>Practice history</h3></div></div><div id="historyList" class="history-list"></div></article>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow">MAKE IT YOURS</div><h2>Profile & settings</h2><p>Set your learning preferences and customise your preparation space.</p></div>
+        <div class="settings-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR DETAILS</div><h3>Learning profile</h3></div><span class="soft-icon">♙</span></div>
+          <form id="profileForm"><div class="field"><label for="profileName">Your name</label><input id="profileName" maxlength="40" placeholder="Enter your name"></div><div class="field"><label for="profileRole">Preferred job role</label><select id="profileRole"><option>Java Developer</option><option>Frontend Developer</option><option>Backend Developer</option><option>Python Developer</option><option>Full Stack Developer</option><option>Software Engineer</option></select></div><div class="field"><label for="profileLevel">Experience level</label><select id="profileLevel"><option>Fresher</option><option>Intermediate</option><option>Experienced</option></select></div><div class="field"><label for="profileGoal">Daily learning goal</label><select id="profileGoal"><option value="3">3 activities per day</option><option value="5">5 activities per day</option><option value="7">7 activities per day</option></select></div><button class="button button-primary" type="submit">Save preferences</button></form>
+        </article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">PREFERENCES</div><h3>Appearance & data</h3></div><span class="soft-icon">⚙</span></div><div class="setting-row"><div><strong>Dark appearance</strong><p class="muted small">Change the look of your workspace.</p></div><button class="switch" id="profileTheme" aria-label="Toggle dark mode"></button></div><div class="setting-row"><div><strong>Reset learning data</strong><p class="muted small">Delete saved quiz and interview history from this browser.</p></div><button class="button button-danger-outline" id="resetData">Reset progress</button></div><p class="helper-text">Your profile and practice history are stored in this browser using LocalStorage. Do not use this demo to store sensitive personal information.</p></article></div>
+      </section>
+      <footer class="main-footer">© <span id="year"></span> PrepPilot AI <span>•</span> Your next step starts here.</footer>
+    </main>
+  </div>
+  <script src="js/storage.js"></script><script src="js/gemini.js"></script><script src="js/app.js"></script>
+</body></html>
